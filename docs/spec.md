@@ -19,7 +19,7 @@ From the Dashboard and from any organization, contact or deal page, the salesper
 
 ## Not in the product
 
-Sign-in, user accounts or several users; a record of who did what; a dark mode or a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the Dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data; use from any computer other than the one it runs on.
+Sign-in, user accounts or several users; a record of who did what; a layout for phones; following the computer's own light or dark setting; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the Dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data; use from any computer other than the one it runs on.
 
 ## The five sections
 
@@ -74,16 +74,18 @@ Deleting asks first. The confirmation names the record and says what will happen
 
 **R11 Sample data**, created relative to the day it is created: about 25 organizations across 6 industries, 120 contacts at every status, 40 deals at every stage (won and lost across the past 12 months, open ones closing over the next 3 months, 4 to 5 late), and about 500 activities with some follow-ups overdue and some due this week.
 
-**R12 Formats and access.** English; money as `$12,500` (whole dollars in tables, cents only where entered); dates as `Dec 5, 2026`. Every action works by keyboard with a visible focus ring; text meets WCAG AA contrast.
+**R12 Formats and access.** English; money as `$12,500` (whole dollars in tables, cents only where entered); dates as `Dec 5, 2026`. Every action works by keyboard with a visible focus ring; text meets WCAG AA contrast in both light and dark mode.
 
 **R13 Speed.** Each screen opens in under a second with the sample data and stays usable at ten times the volume. Lists are fetched in one request; charts are computed on the server.
+
+**R14 Light and dark mode.** A toggle at the bottom of the sidebar, on every page, switches the whole app between light and dark mode: every screen, the charts and funnel, the Pipeline board, forms, side panels, dialogs and toasts. Light is the default and looks as it did before the toggle existed. The choice is saved in the browser and is still in place after a reload and every time the app starts; it is not saved in the database and does not follow the computer's own light or dark setting. The toggle is a button that works by keyboard, says which mode it will switch to, and tells screen readers which mode is on. The page never shows the wrong mode for a moment while it loads.
 
 ## Design
 
 ### Architecture
 
 - **Backend** (`backend/`): FastAPI app with a JSON API under `/api`, Pydantic models for input and output, SQLAlchemy Core tables, a SQLite file at `data/accountable.db` (ignored by git; `ACCOUNTABLE_DB` points elsewhere, as the tests do). Business rules (stage rules, delete effects, sample data) live in the backend so the frontend can't get them wrong. The backend listens on port 8731.
-- **Frontend** (`frontend/`): React + TypeScript + Vite. Libraries: React Router (pages), TanStack Query (data fetching and refresh after changes), TanStack Table (tables), Recharts (charts), dnd-kit (pipeline drag and drop, with keyboard support), React Hook Form (forms), date-fns (dates). Vite proxies `/api` to the backend in development. Fonts are bundled from npm, so nothing is requested from other hosts.
+- **Frontend** (`frontend/`): React + TypeScript + Vite. Libraries: React Router (pages), TanStack Query (data fetching and refresh after changes), TanStack Table (tables), Recharts (charts), dnd-kit (pipeline drag and drop, with keyboard support), React Hook Form (forms), date-fns (dates). Vite proxies `/api` to the backend in development. Fonts are bundled from npm, so nothing is requested from other hosts. Light and dark mode need no extra library: every color is a CSS variable defined once in `frontend/src/styles/tokens.css`, the dark values replace the light ones when the page has a dark mode marker, and no component sets a color of its own for either mode. The charts read the same variables. The chosen mode is kept in the browser's local storage.
 - **Root**: `npm run dev` runs both with `concurrently`; `uv run` starts the backend.
 
 ### Data model
@@ -111,7 +113,7 @@ Search and sort run in the browser, since the data set is small enough (a few hu
 
 ### Screens
 
-- **Layout**: a left sidebar (white panel on the `#F0F4F5` page) with the Accountable name and the five sections; the current one has a Sea Green pill behind its label. Content sits in white rounded panels with no outlines and no one-edge borders.
+- **Layout**: a left sidebar (white panel on the `#F0F4F5` page) with the Accountable name and the five sections; the current one has a Sea Green pill behind its label. At the bottom of the sidebar, below the sections, sits the light and dark mode toggle. There is no top bar. Content sits in white rounded panels with no outlines and no one-edge borders.
 - **Dashboard**: headline figures in a row of four cards (numbers in JetBrains Mono), the two charts side by side, the funnel full width, then follow-ups and recent activity side by side.
 - **Tables**: page title, search box and Add button on one line, the table in a panel, row actions on the right.
 - **Record pages**: details panel on the left, timeline on the right; organization pages add contacts and deals lists.
@@ -128,10 +130,19 @@ Search and sort run in the browser, since the data set is small enough (a few hu
 - Chart series in order: Sea Green, Marigold, Coral, Cerulean. Pipeline and funnel use the stage colors. Gradients only for a light fill under the line chart.
 - Labels are short and plain ("Add deal", "Log activity"); no exclamation marks; money always with `$`.
 
+### Dark mode
+
+Follows the brand skill: page `#04232E`, panels and cards black `#000000`, rounded and with no outline as in light mode. Text is Sea Mist `#CDD8DB`; secondary text is `#9FB4BB`. Midnight is no longer the text color, but stays the text color on Sea Green, Marigold, Coral and other light fills, so primary buttons and stage badges look the same in both modes. Columns on the Pipeline board and soft fills use `#021A22`.
+
+- Sea Green, Marigold and Coral are bright enough to be used as they are for text and small icons on dark surfaces: Sea Green `#06D6A0`, Marigold `#FFC145`, Coral `#F78C6B`. Cerulean and Raspberry are lightened for text, links and alerts: Cerulean `#4DB8DC`, Raspberry `#FF7A98`. The Delete button stays Raspberry `#EF476F` with white text.
+- Stage colors, chart series and the funnel keep the same hues in both modes. Chart gridlines, axis text and tooltips take their colors from the surface tokens.
+- The light fill under the line chart is a low-opacity Sea Green that works on a black panel.
+- The soft shadow is dropped in dark mode, since it does not show on black.
+
 ### Testing
 
 `npm test` runs all three suites and fails at the first suite that fails.
 
 - **Backend (pytest)**: stage rules, probability rules, delete effects and counts, validation, dashboard figures, timelines, sample data dates.
-- **Frontend (Vitest)**: money, date and late-deal formatting; table search and sort; pipeline totals; contrast of the brand tokens.
-- **End to end (Playwright with Chrome)**: the behavior of every section above, on a separate test database (`data/e2e.db`), checking for console errors.
+- **Frontend (Vitest)**: money, date and late-deal formatting; table search and sort; pipeline totals; contrast of the brand tokens in both light and dark mode; the chosen mode is saved and restored.
+- **End to end (Playwright with Chrome)**: the behavior of every section above, on a separate test database (`data/e2e.db`), checking for console errors. They include switching to dark mode on every page and checking that it stays after a reload.
