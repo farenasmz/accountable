@@ -30,14 +30,17 @@ Run `npm run check` before you call a piece of work done. It runs, in order, and
 
 `npm run check:quick` is the same without the end-to-end tests, for a faster loop. `npm run format` fixes the formatting.
 
+CI (`.github/workflows/ci.yml`) runs on every push to any branch: a gitleaks scan first, then `npm run check:quick`. It leaves out the end-to-end tests, so run `npm run check` yourself before you call work done.
+
 Fix what a check finds. Don't weaken a rule, add an ignore comment or lower a threshold to make it pass; if a rule doesn't suit the project, ask first. gitleaks must be installed once ([installation](https://github.com/gitleaks/gitleaks#installing)).
 
 ## Testing
 
 Run `npm test` before you call a piece of work done. It runs every test in order, and stops with a non-zero exit code at the first suite that fails:
 
-1. `npm run test:backend`: pytest
-2. `npm run test:frontend`: Vitest
-3. `npm run test:e2e`: Playwright, in Chrome, on its own ports and its own database (`data/e2e.db`), so it never touches your data
+1. `npm run test:agents`: Node's test runner, for the subagent guard and scripts in `.claude/`
+2. `npm run test:backend`: pytest
+3. `npm run test:frontend`: Vitest
+4. `npm run test:e2e`: Playwright, in Chrome, on its own ports and its own database (`data/e2e.db`), so it never touches your data
 
 Fix failures until `npm test` passes. Do not skip or delete a failing test to get a green run.

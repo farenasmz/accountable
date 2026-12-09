@@ -13,7 +13,7 @@
     "test:backend": "uv run pytest --cov",
     "test:frontend": "npm run test --workspace frontend",
     "test:e2e": "playwright test",
-    "test:agents": "node --test \".claude/**/*.test.mjs\"",
+    "test:agents": "node --test .claude/hooks/agent-guard.test.mjs .claude/scripts/contrast.test.mjs",
     "check:frontend": "npm run format:check --workspace frontend && npm run lint --workspace frontend && npm run typecheck --workspace frontend",
     "check:backend": "uv run ruff format --check backend && uv run ruff check backend && uv run ty check backend",
     "secrets": "gitleaks dir . --config .gitleaks.toml --redact --no-banner",

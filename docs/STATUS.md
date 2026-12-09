@@ -8,7 +8,7 @@ Dark mode is built to `docs/changes/dark-mode/plan.md` (phases 1 to 6). All auto
 
 - [Node.js](https://nodejs.org) 20 or newer
 - [uv](https://docs.astral.sh/uv/) (it installs the right Python, 3.12, by itself)
-- [gitleaks](https://github.com/gitleaks/gitleaks#installing), only for `npm run check` (it scans the repo for secrets)
+- [gitleaks](https://github.com/gitleaks/gitleaks#installing), for `npm run check` and `npm run check:quick` (they scan the repo for secrets)
 
 ## Run it
 
@@ -35,7 +35,7 @@ The app needs no internet: fonts are bundled and nothing is requested from other
 npm run check         # everything below plus the checks, before calling work done
 npm run check:quick   # the same without the end-to-end tests
 npm run format        # fixes the formatting (Prettier, ruff format)
-npm test              # backend, frontend, then end-to-end
+npm test              # subagent scripts, backend, frontend, then end-to-end
 npm run test:backend  # pytest: rules, validation, deletes, timelines, dashboard, seed
 npm run test:frontend # Vitest: formatting, totals, sorting, filtering, drag logic, contrast
 npm run test:e2e      # Playwright, in Chrome
