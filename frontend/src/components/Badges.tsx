@@ -12,15 +12,18 @@ export function StageBadge({ stage }: { stage: StageKey }) {
 }
 
 const STATUS = {
-  lead: { label: "Lead", bg: "#FFF0CF", fg: "#8A5A00" },
-  qualified: { label: "Qualified", bg: "#E0F1F7", fg: "#0B6E8F" },
-  customer: { label: "Customer", bg: "#C4F5E7", fg: "#02705A" },
+  lead: { label: "Lead" },
+  qualified: { label: "Qualified" },
+  customer: { label: "Customer" },
 } as const;
 
 export function StatusBadge({ status }: { status: keyof typeof STATUS }) {
   const s = STATUS[status];
   return (
-    <span className="badge" style={{ background: s.bg, color: s.fg }}>
+    <span
+      className="badge"
+      style={{ background: `var(--status-${status}-tint)`, color: `var(--status-${status}-ink)` }}
+    >
       {s.label}
     </span>
   );

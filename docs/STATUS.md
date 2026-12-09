@@ -2,7 +2,7 @@
 
 The MVP is built to `docs/changes/mvp/plan.md` (phases 1 to 9). All automated tests pass. What is left is the product owner's own pass through the app (success criterion 8).
 
-Dark mode is being built to `docs/changes/dark-mode/plan.md`. Phase 1 is done: every color in `app.css` is now a token in `tokens.css`, with the same values, so the app looks exactly as before. There is no toggle yet.
+Dark mode is built to `docs/changes/dark-mode/plan.md` (phases 1 to 6). All automated tests pass. What is left is the product owner's own pass through the app in both modes.
 
 ## Prerequisites
 
@@ -43,7 +43,7 @@ npm run test:e2e      # Playwright, in Chrome
 
 End-to-end tests start the app themselves on ports 8765 and 5765 with their own database (`data/e2e.db`), so they never touch your data. If Chrome is not installed, run `npx playwright install chromium` and set `E2E_CHANNEL=chromium`. Screenshots of every screen are written to `e2e/screenshots/` for review. `e2e/10-mockup.spec.ts` renders mockup A and the running app at the same width (`compare-*.png`) for a side-by-side check.
 
-Last run (in a Linux cloud workspace, not on the product owner's computer): 59 pytest, 54 Vitest, 41 Playwright, all passing.
+Last run (in a Linux cloud workspace, not on the product owner's computer): 59 pytest, 165 Vitest, 50 Playwright, all passing.
 
 ## What is done
 
@@ -53,6 +53,7 @@ Last run (in a Linux cloud workspace, not on the product owner's computer): 59 p
 - Dashboard: open value, expected revenue, won this month, funnel, follow-ups (overdue and next 7 days) and recent activity.
 - Pipeline search: typing in "Search deals" shows only matching cards (as in mockup A). Totals still cover the whole board, and cards can't be moved until the search is cleared.
 - Late deals are flagged on the board and in the deals table.
+- Dark mode: a switch at the bottom of the sidebar changes every screen between light and dark. Light is the default, the choice is kept in the browser, and the app does not follow the computer's own setting. Every color lives in `frontend/src/styles/tokens.css`, and a test fails if one is written anywhere else.
 - Empty, loading and error states; visible focus rings; text contrast checked in a test; every screen opens in under a second, also with ten times the data.
 - Long tables draw the first 200 rows and offer "Show more". Search and sort still cover every record.
 
@@ -75,5 +76,10 @@ Last run (in a Linux cloud workspace, not on the product owner's computer): 59 p
 ## Not covered, and open
 
 - A restart keeping the data is tested in pytest only, not in the browser.
+- Placeholder text in light mode (`#757575` on the field color) is 3.99:1, just under AA. It was like that before dark mode and light mode was left unchanged on purpose; dark mode's placeholder text passes and is tested.
 - The one-command check on Windows (`npm test`) has not been run on Windows; the end-to-end tests ran on Linux.
 - Success criterion 8, the product owner's own pass through the app, is still to do.
+
+## Ideas for later
+
+- None at the moment.

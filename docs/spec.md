@@ -132,7 +132,7 @@ Search and sort run in the browser, since the data set is small enough (a few hu
 
 ### Dark mode
 
-Follows the brand skill: page `#04232E`, panels and cards black `#000000`, rounded and with no outline as in light mode. Text is Sea Mist `#CDD8DB`; secondary text is `#9FB4BB`. Columns on the Pipeline board and soft fills use `#021A22`.
+Follows the brand skill: page `#04232E`, panels and cards black `#000000`, rounded and with no outline as in light mode. Text is Sea Mist `#CDD8DB`; secondary text and placeholder text are `#9FB4BB`. Columns on the Pipeline board use `#021A22`. Soft fills (fields, the secondary button, row hover) use `#133A48`. Side panels and dialogs sit on a slightly lighter `#0A2A35`, so they stand out from the dimmed page.
 
 A brand color is never both a text color and a fill under one token, so lightening a text color for the dark surfaces cannot change a button or badge.
 
@@ -141,12 +141,12 @@ A brand color is never both a text color and a fill under one token, so lighteni
 - **The pressed filter chip and the toast invert with the mode.** Midnight fill with white text in light mode; Sea Mist fill with Midnight text in dark mode.
 - Chart series and the funnel keep the same hues in both modes. Chart gridlines, axis text and tooltips take their colors from the surface tokens.
 - The light fill under the line chart is a low-opacity Sea Green that works on a black panel.
-- The soft shadow is dropped in dark mode, since it does not show on black.
+- The soft shadows on panels and cards are dropped in dark mode, since they do not show on black. The shadows that lift a side panel, dialog, toast or dragged card over the page stay, in black.
 
 ### Testing
 
 `npm test` runs all three suites and fails at the first suite that fails.
 
 - **Backend (pytest)**: stage rules, probability rules, delete effects and counts, validation, dashboard figures, timelines, sample data dates.
-- **Frontend (Vitest)**: money, date and late-deal formatting; table search and sort; pipeline totals; contrast of the brand tokens in both light and dark mode; the chosen mode is saved and restored.
+- **Frontend (Vitest)**: money, date and late-deal formatting; table search and sort; pipeline totals; contrast of the brand tokens in both light and dark mode; the chosen mode is saved and restored; no color outside `tokens.css`.
 - **End to end (Playwright with Chrome)**: the behavior of every section above, on a separate test database (`data/e2e.db`), checking for console errors. They include switching to dark mode on every page and checking that it stays after a reload.

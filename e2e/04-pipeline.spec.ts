@@ -105,6 +105,8 @@ test("a card can be dropped into an empty column", async ({ page, request }) => 
   const lost = (await api(request, "/deals")).filter((d: any) => d.stage === "lost");
   for (const d of lost) await request.post(`/api/deals/${d.id}/move`, { data: { stage: "new", position: 0 } });
   await page.reload();
+  // Wait for the board to load first: a column also has no cards while it is still loading
+  await expect(page.getByTestId("deal-card")).toHaveCount(40);
   await expect(column(page, "lost").locator('[data-testid="deal-card"]')).toHaveCount(0);
   const name = (await cardNames(page, "proposal"))[0];
   await drag(page, card(page, name), column(page, "lost"));

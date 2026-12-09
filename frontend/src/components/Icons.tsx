@@ -18,6 +18,18 @@ function Svg({ children, size = 20 }: { children: ReactNode; size?: number }) {
   );
 }
 
+export const MoonIcon = () => (
+  <Svg>
+    <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />
+  </Svg>
+);
+export const SunIcon = () => (
+  <Svg>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </Svg>
+);
+
 export const DashboardIcon = () => (
   <Svg>
     <rect x="3" y="3" width="7" height="9" rx="1.5" />
@@ -74,8 +86,8 @@ export const TrashIcon = () => (
 );
 export const SortIcon = ({ dir }: { dir: false | "asc" | "desc" }) => (
   <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true">
-    <path d="M5 1 1.5 5h7z" fill={dir === "asc" ? "currentColor" : "#b7c8cd"} />
-    <path d="M5 11 1.5 7h7z" fill={dir === "desc" ? "currentColor" : "#b7c8cd"} />
+    <path d="M5 1 1.5 5h7z" fill={dir === "asc" ? "currentColor" : "var(--ring)"} />
+    <path d="M5 11 1.5 7h7z" fill={dir === "desc" ? "currentColor" : "var(--ring)"} />
   </svg>
 );
 export const CallIcon = () => (

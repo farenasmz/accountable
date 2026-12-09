@@ -9,7 +9,7 @@ body,
 }
 body {
   background: var(--page);
-  color: var(--midnight);
+  color: var(--text);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.4;
@@ -34,6 +34,9 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+::placeholder {
+  color: var(--placeholder);
 }
 .mono {
   font-family: var(--font-mono);
@@ -95,7 +98,7 @@ textarea {
   padding: 10px 12px;
   border-radius: 10px;
   font-weight: 500;
-  color: var(--midnight);
+  color: var(--text);
 }
 .nav:hover {
   background: var(--page);
@@ -103,7 +106,23 @@ textarea {
 }
 .nav.active {
   background: var(--sea-green);
+  color: var(--on-primary);
   font-weight: 600;
+}
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text);
+}
+.theme-toggle:hover {
+  background: var(--page);
 }
 .main {
   padding: 30px 32px 48px;
@@ -156,7 +175,7 @@ textarea {
   align-items: center;
   gap: 8px;
   background: var(--sea-green);
-  color: var(--midnight);
+  color: var(--on-primary);
   font-weight: 600;
   border-radius: 10px;
   padding: 10px 16px;
@@ -168,9 +187,10 @@ textarea {
 }
 .btn.secondary {
   background: var(--soft);
+  color: var(--text);
 }
 .btn.danger {
-  background: var(--raspberry-ink);
+  background: var(--danger-fill);
   color: var(--on-fill);
 }
 .btn.small {
@@ -191,11 +211,11 @@ textarea {
 }
 .icon-btn:hover {
   background: var(--soft);
-  color: var(--midnight);
+  color: var(--text);
 }
 .icon-btn.danger:hover {
   background: var(--raspberry-tint);
-  color: var(--raspberry-ink);
+  color: var(--error-text);
 }
 .search {
   display: flex;
@@ -215,7 +235,7 @@ textarea {
   padding: 10px 0;
   flex: 1;
   min-width: 0;
-  color: var(--midnight);
+  color: var(--text);
 }
 .search:focus-within {
   outline: 3px solid var(--cerulean);
@@ -262,7 +282,7 @@ textarea {
   background: var(--panel);
 }
 .field .error {
-  color: var(--raspberry-ink);
+  color: var(--error-text);
   font-size: 12.5px;
   font-weight: 500;
 }
@@ -300,7 +320,7 @@ textarea {
   display: inline-block;
 }
 .late {
-  background: var(--raspberry-ink);
+  background: var(--danger-fill);
   color: var(--on-fill);
   border-radius: 6px;
   padding: 2px 8px;
@@ -337,11 +357,11 @@ table.data th button {
   border-radius: 6px;
 }
 table.data th button:hover {
-  color: var(--midnight);
+  color: var(--text);
 }
 table.data th[aria-sort="ascending"] button,
 table.data th[aria-sort="descending"] button {
-  color: var(--midnight);
+  color: var(--text);
 }
 table.data td {
   padding: 11px 12px;
@@ -382,8 +402,8 @@ table.data td.name {
   align-items: center;
 }
 .chip[aria-pressed="true"] {
-  background: var(--midnight);
-  color: var(--on-fill);
+  background: var(--inverse-fill);
+  color: var(--inverse-text);
 }
 .chip .n {
   font-family: var(--font-mono);
@@ -396,7 +416,7 @@ table.data td.name {
   color: var(--muted);
 }
 .empty h3 {
-  color: var(--midnight);
+  color: var(--text);
   font-size: 16px;
   margin-bottom: 4px;
 }
@@ -432,7 +452,7 @@ table.data td.name {
   align-items: center;
 }
 .sidepanel {
-  background: var(--panel);
+  background: var(--raised);
   width: 440px;
   max-width: 100%;
   height: 100%;
@@ -450,7 +470,7 @@ table.data td.name {
   margin-top: 8px;
 }
 .dialog {
-  background: var(--panel);
+  background: var(--raised);
   border-radius: var(--radius);
   padding: 26px;
   width: 440px;
@@ -463,7 +483,7 @@ table.data td.name {
 }
 .dialog p {
   margin-bottom: 20px;
-  color: var(--midnight);
+  color: var(--text);
 }
 .toasts {
   position: fixed;
@@ -476,15 +496,16 @@ table.data td.name {
   gap: 8px;
 }
 .toast {
-  background: var(--midnight);
-  color: var(--on-fill);
+  background: var(--inverse-fill);
+  color: var(--inverse-text);
   padding: 11px 16px;
   border-radius: 10px;
   font-weight: 500;
   box-shadow: var(--shadow-toast);
 }
 .toast.error {
-  background: var(--raspberry-ink);
+  background: var(--danger-fill);
+  color: var(--on-fill);
 }
 
 /* Dashboard */
@@ -573,7 +594,7 @@ table.data td.name {
   white-space: nowrap;
 }
 .fu.overdue .when {
-  color: var(--raspberry-ink);
+  color: var(--error-text);
   font-weight: 600;
 }
 .grp {
@@ -584,7 +605,7 @@ table.data td.name {
   margin: 12px 0 2px;
 }
 .grp.overdue {
-  color: var(--raspberry-ink);
+  color: var(--error-text);
 }
 .cb {
   width: 18px;
@@ -657,7 +678,7 @@ table.data td.name {
   font-size: 12.5px;
 }
 .follow.overdue {
-  color: var(--raspberry-ink);
+  color: var(--error-text);
   font-weight: 600;
 }
 
@@ -771,7 +792,7 @@ dl.details dd {
 .ch .fig b {
   font-family: var(--font-mono);
   font-weight: 500;
-  color: var(--midnight);
+  color: var(--text);
   font-size: 12.5px;
 }
 .add-in-col {
@@ -789,7 +810,7 @@ dl.details dd {
 }
 .add-in-col:hover {
   background: var(--add-hover);
-  color: var(--midnight);
+  color: var(--text);
 }
 .card {
   background: var(--panel);
@@ -816,7 +837,7 @@ dl.details dd {
   margin-bottom: 1px;
 }
 .card .n a {
-  color: var(--midnight);
+  color: var(--text);
 }
 .card .o {
   color: var(--muted);
