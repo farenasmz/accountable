@@ -2,6 +2,8 @@
 
 The MVP is built to `docs/changes/mvp/plan.md` (phases 1 to 9). All automated tests pass. What is left is the product owner's own pass through the app (success criterion 8).
 
+Dark mode is being built to `docs/changes/dark-mode/plan.md`. Phase 1 is done: every color in `app.css` is now a token in `tokens.css`, with the same values, so the app looks exactly as before. There is no toggle yet.
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org) 20 or newer
