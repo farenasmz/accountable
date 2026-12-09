@@ -43,7 +43,7 @@ npm run test:e2e      # Playwright, in Chrome
 
 End-to-end tests start the app themselves on ports 8765 and 5765 with their own database (`data/e2e.db`), so they never touch your data. If Chrome is not installed, run `npx playwright install chromium` and set `E2E_CHANNEL=chromium`. Screenshots of every screen are written to `e2e/screenshots/` for review. `e2e/10-mockup.spec.ts` renders mockup A and the running app at the same width (`compare-*.png`) for a side-by-side check.
 
-Last run (in a Linux cloud workspace, not on the product owner's computer): 56 pytest, 54 Vitest, 41 Playwright, all passing.
+Last run (in a Linux cloud workspace, not on the product owner's computer): 59 pytest, 54 Vitest, 41 Playwright, all passing.
 
 ## What is done
 
@@ -63,7 +63,7 @@ Last run (in a Linux cloud workspace, not on the product owner's computer): 56 p
 - **Stage changes are logged** as activities. They cannot be edited, marked done or deleted by hand.
 - **Moving a deal to Won makes its main contact a customer.**
 - **Deleting**: an organization's contacts and deals stay (without an organization); a contact's activities go with it and its deals lose the contact; a deal's activities go with it.
-- **Raspberry text uses `#C72554`**, not the brand `#EF476F`, because the brand color is too light for small text on white (contrast). The brand color is still used for fills. Two other text shades were darkened a little for the same reason (`#02705A` green, `#A63F23` coral).
+- **Raspberry text and fills that carry white text use `#C72554`**, not the brand `#EF476F`, because the brand color is too light for small text on white and gives white text only 3.6:1. The brand color is used only for the border of a field with an error. Two other text shades were darkened a little for the same reason (`#02705A` green, `#A63F23` coral).
 
 ## Known differences from mockup A
 
@@ -77,4 +77,3 @@ Last run (in a Linux cloud workspace, not on the product owner's computer): 56 p
 - A restart keeping the data is tested in pytest only, not in the browser.
 - The one-command check on Windows (`npm test`) has not been run on Windows; the end-to-end tests ran on Linux.
 - Success criterion 8, the product owner's own pass through the app, is still to do.
-- Nothing has been committed.

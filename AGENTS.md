@@ -17,6 +17,8 @@ Update `docs/STATUS.md` when you finish a piece of work
 
 Each change has its own folder, `docs/changes/<branch name>/`, with its `intent.md` (what the change is for) and its `plan.md` (how it will be built). Read only the folder of the change you are working on, the one named after the current branch. The other folders are the record of past changes; don't read them.
 
+When a spec or plan names something that already exists in the code (a color, a token, a function, a file), read where the code uses it before writing it down, and work out contrast ratios instead of estimating them. In the dark-mode change the spec gave a Delete button color that failed the contrast rule, and the plan would have overridden tokens that serve as both text and fill; both were found only at review.
+
 ## Checks
 
 Run `npm run check` before you call a piece of work done. It runs, in order, and stops at the first one that fails:
