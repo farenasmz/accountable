@@ -7,8 +7,10 @@ import { ActivityIcon } from "../components/Icons";
 import { formatDate, formatMoney, formatMoneyShort } from "../lib/format";
 import { stageInfo } from "../lib/stages";
 
-const AXIS = { fontFamily: "Instrument Sans, sans-serif", fontSize: 10.5, fill: "#4F6D7A" };
-const LABEL = { fontFamily: "Instrument Sans, sans-serif", fontSize: 10.5, fill: "#4F6D7A" };
+const AXIS = { fontFamily: "Instrument Sans, sans-serif", fontSize: 10.5, fill: "var(--muted)" };
+// Recharts draws its tooltip box with its own light colors unless told otherwise
+const TOOLTIP = { backgroundColor: "var(--tooltip-bg)", border: "1px solid var(--tooltip-line)" };
+const LABEL = { fontFamily: "Instrument Sans, sans-serif", fontSize: 10.5, fill: "var(--muted)" };
 
 function greeting(hour: number) {
   return hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
@@ -112,27 +114,28 @@ export function Dashboard() {
               <AreaChart data={chartData} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
                 <defs>
                   <linearGradient id="rev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#06D6A0" stopOpacity={0.36} />
-                    <stop offset="1" stopColor="#06D6A0" stopOpacity={0} />
+                    <stop offset="0" stopColor="var(--chart-line)" stopOpacity={0.36} />
+                    <stop offset="1" stopColor="var(--chart-line)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid vertical={false} stroke="#E3EBED" />
+                <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
                 <XAxis dataKey="label" tickLine={false} axisLine={false} tick={LABEL} />
                 <YAxis tickLine={false} axisLine={false} tick={AXIS} width={52} tickFormatter={formatMoneyShort} />
                 <Tooltip
+                  contentStyle={TOOLTIP}
                   formatter={(v: number) => [formatMoney(v), "Revenue won"]}
                   labelFormatter={(_, p) => p?.[0]?.payload?.full ?? ""}
                 />
                 <Area
                   type="linear"
                   dataKey="revenue"
-                  stroke="#06D6A0"
+                  stroke="var(--chart-line)"
                   strokeWidth={2}
                   fill="url(#rev)"
                   isAnimationActive={false}
                   dot={(p: { index?: number; cx?: number; cy?: number }) =>
                     p.index === chartData.length - 1 ? (
-                      <circle key="last" cx={p.cx} cy={p.cy} r={4} fill="#06D6A0" />
+                      <circle key="last" cx={p.cx} cy={p.cy} r={4} fill="var(--chart-line)" />
                     ) : (
                       <g key={p.index} />
                     )
@@ -149,17 +152,18 @@ export function Dashboard() {
           <div role="img" aria-label="Bar chart of deals won per month over the last 12 months">
             <ResponsiveContainer width="100%" height={230}>
               <BarChart data={chartData} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke="#E3EBED" />
+                <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
                 <XAxis dataKey="label" tickLine={false} axisLine={false} tick={LABEL} />
                 <YAxis tickLine={false} axisLine={false} tick={AXIS} width={30} allowDecimals={false} />
                 <Tooltip
-                  cursor={{ fill: "#F0F4F5" }}
+                  contentStyle={TOOLTIP}
+                  cursor={{ fill: "var(--chart-cursor)" }}
                   formatter={(v: number) => [v, "Deals won"]}
                   labelFormatter={(_, p) => p?.[0]?.payload?.full ?? ""}
                 />
                 <Bar
                   dataKey="deals_won"
-                  fill="#FFC145"
+                  fill="var(--chart-bar)"
                   radius={[4, 4, 0, 0]}
                   isAnimationActive={false}
                   maxBarSize={32}

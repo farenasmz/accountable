@@ -293,7 +293,7 @@ export function Pipeline() {
         </div>
         <div>
           <div className="l">Late deals</div>
-          <div className="n" style={late ? { color: "var(--raspberry-ink)" } : undefined} data-testid="board-late">
+          <div className="n" style={late ? { color: "var(--error-text)" } : undefined} data-testid="board-late">
             {late}
           </div>
         </div>

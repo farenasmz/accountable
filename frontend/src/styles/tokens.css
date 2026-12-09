@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   /* Brand */
   --sea-green: #06d6a0;
   --marigold: #ffc145;
@@ -13,8 +15,16 @@
   --marigold-ink: #8a5a00;
   --coral-ink: #a63f23;
   --cerulean-ink: #0b6e8f;
-  --raspberry-ink: #c72554;
   --muted: #4f6d7a;
+
+  /* One token per job: a color that is text in one place and a fill in another has two tokens */
+  --text: #073b4c;
+  --placeholder: #757575;
+  --on-primary: #073b4c;
+  --error-text: #c72554;
+  --danger-fill: #c72554;
+  --inverse-fill: #073b4c;
+  --inverse-text: #ffffff;
 
   /* Surfaces */
   --page: #f0f4f5;
@@ -22,6 +32,7 @@
   --column: #e6edef;
   --line: #e3ebed;
   --soft: #e8f0f2;
+  --raised: #ffffff;
 
   /* Surfaces for rows, loading placeholders and overlays */
   --row-alt: #f7fafa;
@@ -60,9 +71,95 @@
   --stage-won: #06d6a0;
   --stage-lost: #9cb1b7;
 
+  /* Stage badges: text shade on a light tint */
+  --stage-new-ink: #0b6e8f;
+  --stage-new-tint: #e0f1f7;
+  --stage-qualified-ink: #8a5a00;
+  --stage-qualified-tint: #fff0cf;
+  --stage-proposal-ink: #a63f23;
+  --stage-proposal-tint: #fde5dd;
+  --stage-negotiation-ink: #02705a;
+  --stage-negotiation-tint: #ddf9f1;
+  --stage-won-ink: #02705a;
+  --stage-won-tint: #c4f5e7;
+  --stage-lost-ink: #3f5c69;
+  --stage-lost-tint: #e3ebed;
+
+  /* Contact status badges */
+  --status-lead-ink: #8a5a00;
+  --status-lead-tint: #fff0cf;
+  --status-qualified-ink: #0b6e8f;
+  --status-qualified-tint: #e0f1f7;
+  --status-customer-ink: #02705a;
+  --status-customer-tint: #c4f5e7;
+
+  /* Charts */
+  --chart-line: #06d6a0;
+  --chart-bar: #ffc145;
+  --chart-grid: #e3ebed;
+  --chart-cursor: #f0f4f5;
+  --tooltip-bg: #ffffff;
+  --tooltip-line: #cccccc;
+
   --radius: 12px;
   --shadow: 0 1px 3px rgba(7, 59, 76, 0.06);
   --font-sans: "Instrument Sans", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Dark mode: only the values that differ. Brand colors, stage fills, stage and status badges stay as they are. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Text and small icons: brighter shades for dark surfaces */
+  --sea-green-ink: #06d6a0;
+  --marigold-ink: #ffc145;
+  --coral-ink: #f78c6b;
+  --cerulean-ink: #4db8dc;
+  --muted: #9fb4bb;
+  --text: #cdd8db;
+  --placeholder: #9fb4bb;
+  --error-text: #ff7a98;
+  --inverse-fill: #cdd8db;
+  --inverse-text: #073b4c;
+
+  /* Surfaces */
+  --page: #04232e;
+  --panel: #000000;
+  --column: #021a22;
+  --line: #12303a;
+  --soft: #133a48;
+  --raised: #0a2a35;
+  --row-alt: #05161c;
+  --row-hover: #0b2530;
+  --skeleton-base: #0b2530;
+  --skeleton-shine: #123541;
+  --ring: #4d6d7a;
+  --add-hover: rgba(255, 255, 255, 0.07);
+  --scrim: rgba(0, 0, 0, 0.6);
+
+  /* Alerts and delete */
+  --raspberry-tint: #3b1320;
+  --raspberry-deep: #ffb3c4;
+
+  /* Behind activity icons */
+  --tint-sea-green: #0a3b30;
+  --tint-marigold: #3d2e0a;
+  --tint-cerulean: #0b2f3d;
+  --tint-coral: #3d1f16;
+
+  /* Shadows do not show on black, so the soft ones go; the ones that lift a layer over the page stay, darker */
+  --shadow: none;
+  --shadow-card: none;
+  --shadow-drag: 0 10px 24px rgba(0, 0, 0, 0.6);
+  --shadow-sidepanel: -8px 0 30px rgba(0, 0, 0, 0.6);
+  --shadow-dialog: 0 20px 50px rgba(0, 0, 0, 0.7);
+  --shadow-toast: 0 8px 24px rgba(0, 0, 0, 0.7);
+
+  /* Charts */
+  --chart-grid: #1b3a45;
+  --chart-cursor: #0b2530;
+  --tooltip-bg: #0b2530;
+  --tooltip-line: #2a4d5a;
 }

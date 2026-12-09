@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import { ContactsIcon, DashboardIcon, DealsIcon, OrganizationsIcon, PipelineIcon } from "./components/Icons";
+import { ThemeToggle } from "./components/ThemeToggle";
 import { ToastProvider } from "./components/Toast";
 import { ContactPage } from "./pages/ContactPage";
 import { Contacts } from "./pages/Contacts";
@@ -45,6 +46,7 @@ export default function App() {
                   <span>{n.label}</span>
                 </NavLink>
               ))}
+              <ThemeToggle />
             </nav>
             <main className="main">
               <Routes>

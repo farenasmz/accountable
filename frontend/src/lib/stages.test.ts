@@ -12,12 +12,13 @@ describe("stages", () => {
       ["Lost", 0],
     ]);
   });
-  it("looks up the color and the text shade", () => {
-    expect(stageInfo("new").color).toBe("#118AB2");
-    expect(stageInfo("won").color).toBe("#06D6A0");
-    expect(stageInfo("won").ink).toBe("#02705A");
-    expect(stageInfo("qualified").ink).toBe("#8A5A00");
-    expect(stageInfo("proposal").ink).toBe("#A63F23");
+  it("gives each stage its own color, text shade and tint as tokens", () => {
+    expect(stageInfo("new")).toMatchObject({
+      color: "var(--stage-new)",
+      ink: "var(--stage-new-ink)",
+      tint: "var(--stage-new-tint)",
+    });
+    expect(stageInfo("lost").color).toBe("var(--stage-lost)");
   });
   it("Won and Lost are not open", () => {
     expect(STAGES.filter((s) => isOpenStage(s.key)).map((s) => s.key)).toEqual([
