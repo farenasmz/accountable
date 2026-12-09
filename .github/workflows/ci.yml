@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITLEAKS_VERSION: 8.30.1
+    steps:
+      - uses: actions/checkout@v7
+
+      # Secrets first, so a leak fails the run before anything else is installed
+      - name: Install gitleaks
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          file="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "${base}/${file}"
+          curl -sSfLO "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          sha256sum --check --ignore-missing "gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          tar -xzf "${file}" gitleaks
+          sudo install gitleaks /usr/local/bin/gitleaks
+          rm -f gitleaks "${file}" "gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          gitleaks version
+
+      - name: Scan the repo for secrets
+        run: gitleaks dir . --config .gitleaks.toml --redact --no-banner
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: latest
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          uv sync
+
+      - name: Check
+        run: npm run check:quick
