@@ -23,6 +23,35 @@
   --line: #e3ebed;
   --soft: #e8f0f2;
 
+  /* Surfaces for rows, loading placeholders and overlays */
+  --row-alt: #f7fafa;
+  --row-hover: #eef5f6;
+  --skeleton-base: #eef3f4;
+  --skeleton-shine: #f7fafa;
+  --ring: #b7c8cd;
+  --add-hover: rgba(255, 255, 255, 0.6);
+  --scrim: rgba(7, 59, 76, 0.35);
+
+  /* Text on a dark or strongly colored fill (buttons, pressed chips, toasts) */
+  --on-fill: #ffffff;
+
+  /* Alerts and delete */
+  --raspberry-tint: #fde3ea;
+  --raspberry-deep: #7d0f30;
+
+  /* Light tints behind activity icons */
+  --tint-sea-green: #d4f7ee;
+  --tint-marigold: #fff0cf;
+  --tint-cerulean: #e0f1f7;
+  --tint-coral: #fde5dd;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(7, 59, 76, 0.07);
+  --shadow-drag: 0 10px 24px rgba(7, 59, 76, 0.22);
+  --shadow-sidepanel: -8px 0 30px rgba(7, 59, 76, 0.15);
+  --shadow-dialog: 0 20px 50px rgba(7, 59, 76, 0.25);
+  --shadow-toast: 0 8px 24px rgba(7, 59, 76, 0.3);
+
   /* Stage colors */
   --stage-new: #118ab2;
   --stage-qualified: #ffc145;
