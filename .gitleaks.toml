@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The git-ignored .env holds local secrets and is never committed"
+paths = ['''(^|/)\.env$''']

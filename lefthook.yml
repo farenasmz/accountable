@@ -1,0 +1,28 @@
+# Pre-commit: format the staged files, then lint, types and secrets.
+# Tests are left out on purpose so commits stay quick (`npm run check` runs them).
+# Install once with `npm install` (the `prepare` script runs `lefthook install`).
+pre-commit:
+  piped: true # run in priority order, stop at the first failure
+  commands:
+    1-format-frontend:
+      glob: "frontend/**/*.{ts,tsx,js,jsx,css,html,json,md}"
+      run: npx prettier --ignore-path frontend/.prettierignore --write {staged_files}
+      stage_fixed: true
+    2-format-backend:
+      glob: "backend/**/*.py"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+    3-lint-frontend:
+      glob: "frontend/**/*.{ts,tsx,js,jsx,json}"
+      run: npm run lint --workspace frontend
+    4-lint-backend:
+      glob: "backend/**/*.py"
+      run: uv run ruff check backend
+    5-types-frontend:
+      glob: "frontend/**/*.{ts,tsx,js,jsx,json}"
+      run: npm run typecheck --workspace frontend
+    6-types-backend:
+      glob: "backend/**/*.py"
+      run: uv run ty check backend
+    7-gitleaks:
+      run: gitleaks git --pre-commit --staged --config .gitleaks.toml --redact --no-banner

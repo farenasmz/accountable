@@ -1,0 +1,39 @@
+:root {
+  /* Brand */
+  --sea-green: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --cerulean: #118ab2;
+  --raspberry: #ef476f;
+  --midnight: #073b4c;
+  --sea-mist: #cdd8db;
+
+  /* Darker shades for text and small icons on light backgrounds */
+  --sea-green-ink: #02705a;
+  --marigold-ink: #8a5a00;
+  --coral-ink: #a63f23;
+  --cerulean-ink: #0b6e8f;
+  --raspberry-ink: #c72554;
+  --muted: #4f6d7a;
+
+  /* Surfaces */
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --column: #e6edef;
+  --line: #e3ebed;
+  --soft: #e8f0f2;
+
+  /* Stage colors */
+  --stage-new: #118ab2;
+  --stage-qualified: #ffc145;
+  --stage-proposal: #f78c6b;
+  --stage-negotiation: #83eacf;
+  --stage-won: #06d6a0;
+  --stage-lost: #9cb1b7;
+
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(7, 59, 76, 0.06);
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

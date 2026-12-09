@@ -1,0 +1,30 @@
+{
+  "name": "accountable",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"uv run uvicorn app.main:app --reload --reload-dir backend --port 8731 --app-dir backend\" \"npm run dev --workspace frontend\"",
+    "seed": "uv run python -m app.seed",
+    "seed:empty": "uv run python -m app.seed --empty",
+    "test": "npm run test:backend && npm run test:frontend && npm run test:e2e",
+    "test:backend": "uv run pytest --cov",
+    "test:frontend": "npm run test --workspace frontend",
+    "test:e2e": "playwright test",
+    "check:frontend": "npm run format:check --workspace frontend && npm run lint --workspace frontend && npm run typecheck --workspace frontend",
+    "check:backend": "uv run ruff format --check backend && uv run ruff check backend && uv run ty check backend",
+    "secrets": "gitleaks dir . --config .gitleaks.toml --redact --no-banner",
+    "check:static": "npm run check:frontend && npm run check:backend && npm run secrets",
+    "check:quick": "npm run check:static && npm run test:backend && npm run test:frontend",
+    "check": "npm run check:static && npm test",
+    "format": "npm run format --workspace frontend && uv run ruff format backend",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "concurrently": "^9.1.0",
+    "lefthook": "^1.10.0"
+  }
+}
