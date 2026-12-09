@@ -124,7 +124,7 @@ Search and sort run in the browser, since the data set is small enough (a few hu
 
 - Instrument Sans for everything; Instrument Serif only for the dashboard greeting; JetBrains Mono for money, percentages and dates in tables.
 - Midnight `#073B4C` text on light surfaces; page `#F0F4F5`; panels white, rounded (12px), no outline, a soft shadow at most.
-- Primary buttons Sea Green with Midnight text; Delete in Raspberry with white text; links and info badges Cerulean.
+- Primary buttons Sea Green with Midnight text; Delete in Raspberry with white text, using the darker shade `#C72554` so the text meets AA; links and info badges Cerulean.
 - Stage colors, for fills, bars and badges with Midnight text: New Cerulean `#118AB2`, Qualified Marigold `#FFC145`, Proposal Coral `#F78C6B`, Negotiation light Sea Green `#83EACF`, Won Sea Green `#06D6A0`, Lost grey-blue `#9CB1B7`. Raspberry is kept for alerts only (late deals, overdue follow-ups, delete), so it never looks like a stage.
 - Sea Green, Marigold, Coral, Cerulean and Raspberry are too light as text on white, so text and small icons use darker shades: Sea Green `#02705A`, Marigold `#8A5A00`, Coral `#A63F23`, Cerulean `#0B6E8F`, Raspberry `#C72554`.
 - Chart series in order: Sea Green, Marigold, Coral, Cerulean. Pipeline and funnel use the stage colors. Gradients only for a light fill under the line chart.
@@ -132,10 +132,14 @@ Search and sort run in the browser, since the data set is small enough (a few hu
 
 ### Dark mode
 
-Follows the brand skill: page `#04232E`, panels and cards black `#000000`, rounded and with no outline as in light mode. Text is Sea Mist `#CDD8DB`; secondary text is `#9FB4BB`. Midnight is no longer the text color, but stays the text color on Sea Green, Marigold, Coral and other light fills, so primary buttons and stage badges look the same in both modes. Columns on the Pipeline board and soft fills use `#021A22`.
+Follows the brand skill: page `#04232E`, panels and cards black `#000000`, rounded and with no outline as in light mode. Text is Sea Mist `#CDD8DB`; secondary text is `#9FB4BB`. Columns on the Pipeline board and soft fills use `#021A22`.
 
-- Sea Green, Marigold and Coral are bright enough to be used as they are for text and small icons on dark surfaces: Sea Green `#06D6A0`, Marigold `#FFC145`, Coral `#F78C6B`. Cerulean and Raspberry are lightened for text, links and alerts: Cerulean `#4DB8DC`, Raspberry `#FF7A98`. The Delete button stays Raspberry `#EF476F` with white text.
-- Stage colors, chart series and the funnel keep the same hues in both modes. Chart gridlines, axis text and tooltips take their colors from the surface tokens.
+A brand color is never both a text color and a fill under one token, so lightening a text color for the dark surfaces cannot change a button or badge.
+
+- **Text colors change with the mode.** Body and secondary text as above. Links and information text: Cerulean `#4DB8DC`. Errors and overdue items: Raspberry `#FF7A98`. Sea Green `#06D6A0`, Marigold `#FFC145` and Coral `#F78C6B` are bright enough to be used as they are for text and small icons on dark surfaces.
+- **Fills that carry fixed text stay the same in both modes.** The primary button is Sea Green with Midnight text. The Delete button, the Late badge and the error toast are Raspberry `#C72554` with white text (5.5:1). Stage fills, bars and badges keep their colors, with Midnight text on the fills.
+- **The pressed filter chip and the toast invert with the mode.** Midnight fill with white text in light mode; Sea Mist fill with Midnight text in dark mode.
+- Chart series and the funnel keep the same hues in both modes. Chart gridlines, axis text and tooltips take their colors from the surface tokens.
 - The light fill under the line chart is a low-opacity Sea Green that works on a black panel.
 - The soft shadow is dropped in dark mode, since it does not show on black.
 
